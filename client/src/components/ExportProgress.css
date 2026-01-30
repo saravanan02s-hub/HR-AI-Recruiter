@@ -1,0 +1,156 @@
+.export-progress-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+}
+
+.export-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid #e5e7eb;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.export-toast.processing {
+    border-left: 4px solid #5B6FED;
+}
+
+.export-toast.completed {
+    border-left: 4px solid #10B981;
+}
+
+.export-toast.error {
+    border-left: 4px solid #EF4444;
+}
+
+.export-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.export-toast.processing .export-icon {
+    color: #5B6FED;
+}
+
+.export-toast.completed .export-icon {
+    color: #10B981;
+}
+
+.export-toast.error .export-icon {
+    color: #EF4444;
+}
+
+.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.export-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.export-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.export-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.export-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5B6FED 0%, #06b6d4 100%);
+    border-radius: 3px;
+    transition: width 0.3s ease-out;
+}
+
+.export-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #6B7280;
+}
+
+.export-eta {
+    font-weight: 600;
+    color: #5B6FED;
+}
+
+.export-success {
+    font-size: 13px;
+    color: #059669;
+}
+
+.export-error {
+    font-size: 13px;
+    color: #DC2626;
+}
+
+.export-close {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #9CA3AF;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.export-close:hover {
+    background: #F3F4F6;
+    color: #374151;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .export-progress-container {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+    }
+}

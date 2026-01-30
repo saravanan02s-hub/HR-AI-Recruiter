@@ -1,0 +1,30 @@
+fastapi
+uvicorn
+websockets
+python-multipart
+opencv-python-headless
+numpy
+google-cloud-aiplatform
+google-generativeai
+google-cloud-texttospeech
+pydantic
+python-dotenv
+aiofiles
+ffmpeg-python
+PyPDF2
+pdfminer.six
+python-docx
+hypothesis
+pytest
+pytest-asyncio
+Pillow
+python-jose[cryptography]
+passlib[bcrypt]
+ldap3
+
+# Optional: Enhanced proctoring (requires Python 3.8-3.11)
+# mediapipe
+ultralytics
+mysql-connector-python
+
+google-cloud-speech==2.26.0

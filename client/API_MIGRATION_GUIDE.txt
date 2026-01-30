@@ -1,0 +1,97 @@
+API URL Migration Guide
+======================
+
+All hardcoded API URLs have been replaced with centralized configuration.
+
+SETUP:
+------
+1. Environment variable is set in client/.env:
+   VITE_API_BASE_URL=http://localhost:8000
+
+2. Configuration is centralized in client/src/config/api.js
+
+USAGE IN COMPONENTS:
+-------------------
+
+Step 1: Import the helper functions
+```javascript
+import { getApiUrl, API_ENDPOINTS } from '../config/api';
+```
+
+Step 2: Replace hardcoded URLs
+
+OLD WAY (Hardcoded):
+```javascript
+fetch('http://localhost:8000/api/jobs')
+fetch(`http://localhost:8000/api/jobs/${id}`)
+```
+
+NEW WAY (Using config):
+```javascript
+fetch(getApiUrl(API_ENDPOINTS.JOBS))
+fetch(getApiUrl(API_ENDPOINTS.JOB_BY_ID(id)))
+```
+
+COMMON REPLACEMENTS:
+-------------------
+
+Auth:
+- 'http://localhost:8000/api/auth/login' → getApiUrl(API_ENDPOINTS.LOGIN)
+- 'http://localhost:8000/api/auth/me' → getApiUrl(API_ENDPOINTS.ME)
+
+Jobs:
+- 'http://localhost:8000/api/jobs' → getApiUrl(API_ENDPOINTS.JOBS)
+- `http://localhost:8000/api/jobs/${id}` → getApiUrl(API_ENDPOINTS.JOB_BY_ID(id))
+
+Candidates:
+- 'http://localhost:8000/api/candidates' → getApiUrl(API_ENDPOINTS.CANDIDATES)
+- `http://localhost:8000/api/candidates/${id}` → getApiUrl(API_ENDPOINTS.CANDIDATE_BY_ID(id))
+
+Assessments:
+- 'http://localhost:8000/api/assessments' → getApiUrl(API_ENDPOINTS.ASSESSMENTS)
+- `http://localhost:8000/api/assessments/${id}` → getApiUrl(API_ENDPOINTS.ASSESSMENT_BY_ID(id))
+
+Analytics:
+- 'http://localhost:8000/api/analytics/team-performance' → getApiUrl(API_ENDPOINTS.ANALYTICS_TEAM_PERFORMANCE)
+
+CHANGING THE API URL:
+--------------------
+
+To change the API URL (e.g., different port or domain):
+
+1. Edit client/.env:
+   VITE_API_BASE_URL=http://localhost:3000
+   
+   OR
+   
+   VITE_API_BASE_URL=https://api.myapp.com
+
+2. Restart the Vite dev server:
+   npm run dev
+
+That's it! All API calls will now use the new URL.
+
+FILES ALREADY UPDATED:
+---------------------
+✓ client/src/pages/DashboardPage.jsx
+
+FILES TO UPDATE:
+---------------
+- client/src/pages/CandidatesPage.jsx
+- client/src/pages/AssessmentsPage.jsx
+- client/src/pages/AssessmentReport.jsx
+- client/src/pages/JobsPage.jsx
+- client/src/pages/OpenPositionsPage.jsx
+- client/src/pages/ApplyJobPage.jsx
+- client/src/pages/LoginPage.jsx
+- client/src/components/TeamAnalytics.jsx
+- client/src/components/CreateJobModal.jsx
+- And any other files with hardcoded API URLs
+
+BENEFITS:
+---------
+✓ Single place to change API URL
+✓ Easy to switch between dev/staging/production
+✓ Type-safe endpoint definitions
+✓ No more hardcoded URLs scattered across files
+✓ Easier to maintain and update

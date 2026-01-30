@@ -1,0 +1,260 @@
+.match-result-container {
+    min-height: 100vh;
+    position: relative;
+    background: white;
+    overflow-x: hidden;
+}
+
+.page-content {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    will-change: scroll-position;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.result-header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.result-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.result-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 12px;
+    padding: 3rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    will-change: transform;
+    transform: translateZ(0);
+    position: relative;
+    z-index: 1;
+}
+
+.result-card h1 {
+    text-align: center;
+    color: #1a202c;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.score-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.score-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 8px solid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(247, 250, 252, 0.5);
+}
+
+.score-value {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.score-label {
+    font-size: 0.9rem;
+    color: #5a6c7d;
+    margin-top: 0.5rem;
+}
+
+.explanation-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(247, 250, 252, 0.3);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: 8px;
+}
+
+.explanation-section h2 {
+    color: #2d3748;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.explanation-text {
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+.strengths-section,
+.gaps-section {
+    margin-bottom: 1.5rem;
+}
+
+.strengths-section h3,
+.gaps-section h3 {
+    color: #2d3748;
+    margin-bottom: 0.75rem;
+}
+
+.strengths-section ul,
+.gaps-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.strengths-section li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #059669;
+}
+
+.strengths-section li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.gaps-section li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #d97706;
+}
+
+.gaps-section li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.success-message {
+    background: rgba(209, 250, 229, 0.5);
+    border: 2px solid #10b981;
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.success-message svg {
+    color: #059669;
+    flex-shrink: 0;
+}
+
+.success-message p {
+    color: #065f46;
+    margin: 0;
+    font-weight: 500;
+}
+
+.rejection-message {
+    background: rgba(254, 226, 226, 0.5);
+    border: 2px solid #ef4444;
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.rejection-message svg {
+    color: #ef4444;
+    flex-shrink: 0;
+}
+
+.rejection-message p {
+    color: #991b1b;
+    margin: 0;
+    font-weight: 500;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-secondary {
+    padding: 1rem 2rem;
+    border: 2px solid #667eea;
+    background: transparent;
+    color: #667eea;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary {
+    padding: 1rem 2rem;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+}
+
+.loading {
+    text-align: center;
+    padding: 3rem;
+    color: #1a202c;
+    font-size: 1.2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #1a202c;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: #667eea;
+    border-radius: 8px;
+}
+
+.tagline {
+    color: #4a5568;
+    font-size: 0.95rem;
+}

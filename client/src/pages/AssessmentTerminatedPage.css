@@ -1,0 +1,248 @@
+.termination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.termination-card {
+    background: white;
+    border-radius: 16px;
+    padding: 3rem;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.termination-icon {
+    margin-bottom: 1.5rem;
+}
+
+.error-icon {
+    color: #ef4444;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.termination-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.termination-subtitle {
+    font-size: 1.1rem;
+    color: #6b7280;
+    margin-bottom: 2rem;
+}
+
+.termination-warning-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: #fef2f2;
+    border: 2px solid #fecaca;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.termination-warning-box svg {
+    color: #ef4444;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+.termination-warning-box strong {
+    display: block;
+    color: #991b1b;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.termination-warning-box p {
+    color: #7f1d1d;
+    margin: 0;
+}
+
+.violation-summary {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #f9fafb;
+    border-radius: 12px;
+}
+
+.violation-summary h2 {
+    font-size: 1.3rem;
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.violation-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ef4444;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+.violation-details {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.violation-details h3 {
+    font-size: 1.1rem;
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.violation-type-group {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.violation-type-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.violation-type-header svg {
+    color: #ef4444;
+}
+
+.violation-type-label {
+    font-weight: 600;
+    color: #1f2937;
+    flex: 1;
+}
+
+.violation-count-badge {
+    background: #ef4444;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.violation-instances {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.violation-instance {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: white;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.violation-instance svg {
+    color: #9ca3af;
+    flex-shrink: 0;
+}
+
+.violation-instance.more {
+    color: #6b7280;
+    font-style: italic;
+    justify-content: center;
+}
+
+.violation-notes {
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.termination-actions {
+    margin-bottom: 2rem;
+}
+
+.termination-actions .btn {
+    min-width: 200px;
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+}
+
+.termination-footer {
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.termination-footer p {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.termination-footer strong {
+    color: #1f2937;
+    font-family: monospace;
+    background: #f3f4f6;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+.loading-spinner {
+    padding: 2rem;
+    color: #6b7280;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .termination-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .termination-title {
+        font-size: 1.5rem;
+    }
+
+    .violation-stats {
+        gap: 2rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+}

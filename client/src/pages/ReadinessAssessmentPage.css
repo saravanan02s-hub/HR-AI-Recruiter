@@ -1,0 +1,220 @@
+.readiness-assessment-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+}
+
+.readiness-assessment-card {
+    max-width: 900px;
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    padding: 3rem;
+}
+
+.assessment-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.assessment-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.75rem;
+}
+
+.assessment-header .subtitle {
+    font-size: 1rem;
+    color: #6b7280;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #991b1b;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+}
+
+.readiness-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.question-item {
+    padding: 1.5rem;
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.question-item:hover {
+    border-color: #5b6fed;
+    box-shadow: 0 4px 12px rgba(91, 111, 237, 0.1);
+}
+
+.question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.question-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #5b6fed 0%, #4c5fdc 100%);
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+.question-text {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1f2937;
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+}
+
+.response-options {
+    display: flex;
+    gap: 1rem;
+    margin-left: 3rem;
+}
+
+.response-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+}
+
+.response-option:hover {
+    border-color: #5b6fed;
+    background: #f0f4ff;
+}
+
+.response-option.selected {
+    border-color: #5b6fed;
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+    box-shadow: 0 2px 8px rgba(91, 111, 237, 0.2);
+}
+
+.response-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #5b6fed;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    font-size: 0.9375rem;
+}
+
+.response-option.selected .option-label {
+    color: #5b6fed;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    padding-top: 1rem;
+    border-top: 2px solid #e5e7eb;
+}
+
+.btn-submit {
+    padding: 1rem 3rem;
+    background: linear-gradient(135deg, #5b6fed 0%, #4c5fdc 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(91, 111, 237, 0.3);
+    min-width: 200px;
+}
+
+.btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(91, 111, 237, 0.4);
+}
+
+.btn-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .readiness-assessment-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .assessment-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .question-header {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .response-options {
+        margin-left: 0;
+        flex-direction: column;
+    }
+
+    .response-option {
+        width: 100%;
+    }
+}
+

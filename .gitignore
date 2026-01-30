@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+client/node_modules/
+
+# Python
+server/venv/
+server/__pycache__/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environment files
+.env
+server/.env
+client/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+*.out
+nohup.out
+server/*.out
+server/logs/
+
+# Database
+*.db
+*.sqlite
+server/interviews.db
+
+# Data directories (uploaded files, media, frames)
+server/data/
+data/
+
+# ML Models
+*.pt
+*.pth
+server/yolov8*.pt
+
+# Credentials
+*.json
+!package.json
+!package-lock.json
+!server/static_questions.json
+server/voicebot-*.json
+
+# Build outputs
+client/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*_bkp.py
+*_bkp_*.py
+*.bak
